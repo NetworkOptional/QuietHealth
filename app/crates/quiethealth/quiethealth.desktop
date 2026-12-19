@@ -1,0 +1,8 @@
+[Desktop Entry]
+Categories=Utility;
+Comment=Private, local-first health tracker
+Exec=quiethealth
+Icon=quiethealth
+Name=QuietHealth
+Terminal=false
+Type=Application

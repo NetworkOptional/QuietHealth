@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "quiethealth",
+  "mainBinaryName": "quiethealth",
+  "identifier": "com.networkoptional.quiethealth",
+  "build": {
+    "beforeDevCommand": {
+      "script": "trunk serve",
+      "cwd": "../qh-ui",
+      "wait": false
+    },
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": {
+      "script": "trunk build --release",
+      "cwd": "../qh-ui"
+    },
+    "frontendDist": "../qh-ui/dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "QuietHealth",
+        "width": 1280,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 700,
+        "devtools": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://world.openfoodfacts.org"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "category": "Utility",
+    "shortDescription": "Private, local-first health tracker",
+    "longDescription": "QuietHealth tracks weight, medication doses, food and glucose on your own machine. No account, no cloud, no phone-home. Network use is limited to food lookups and recipe imports you start, behind a consent setting.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "section": "misc",
+        "priority": "optional",
+        "desktopTemplate": "quiethealth.desktop",
+        "files": {
+          "/usr/share/metainfo/com.networkoptional.quiethealth.metainfo.xml": "com.networkoptional.quiethealth.metainfo.xml",
+          "/usr/share/doc/quiethealth/copyright": "debian/copyright"
+        }
+      }
+    },
+    "publisher": "Dennis Ayotte",
+    "copyright": "Copyright (C) 2026 Dennis Ayotte",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../../../LICENSE",
+    "homepage": "https://networkoptional.com/quiethealth/"
+  }
+}

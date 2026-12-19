@@ -1,0 +1,24 @@
+[package]
+name = "qh-store"
+description = "Encrypted SQLCipher storage for QuietHealth"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+qh-core = { path = "../qh-core" }
+jiff = { version = "1.1", features = ["serde"] }
+rusqlite = { version = "0.44", features = ["bundled-sqlcipher"] }
+serde_json = "1"
+
+[build-dependencies]
+cc = "1"
+# Must stay on the same version libsqlite3-sys pulls - it provides the
+# amalgamation + libtomcrypt sources this crate's build.rs compiles.
+sqlcipher-src = "=421.0.0"
+
+[dev-dependencies]
+tempfile = "3"
