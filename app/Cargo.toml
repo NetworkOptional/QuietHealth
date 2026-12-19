@@ -6,7 +6,7 @@ default-members = ["crates/qh-core", "crates/qh-store", "crates/quiethealth"]
 [workspace.package]
 version = "0.16.0-alpha.2"
 edition = "2021"
-rust-version = "1.82"
+rust-version = "1.92"
 authors = ["Dennis Ayotte <dennis@networkoptional.com>"]
 license = "GPL-3.0-or-later"
 publish = false
