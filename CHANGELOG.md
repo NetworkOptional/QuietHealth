@@ -4,6 +4,12 @@ All notable changes to QuietHealth live here. Newest first.
 
 ## [Unreleased]
 
+## [0.16.0-alpha.2] - 2026-12-19
+
+### Added
+
+- Windows NSIS and MSI installers joined the alpha release.
+
 ## [0.16.0-alpha.1] - 2026-12-19
 
 ### Changed

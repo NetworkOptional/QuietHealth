@@ -2,11 +2,11 @@
 
 Private, local-first health tracking for the desktop. It tracks weight, GLP-1 doses, medications, food and macros, water, glucose readings and vital measurements. All data stays on the machine, encrypted. No account, no cloud, no phone-home or paywall.
 
-Built with Rust, Tauri 2 and Leptos. Debian-based Linux is the active target. Windows is deferred.
+Built with Rust, Tauri 2 and Leptos. Debian-based Linux and Windows 11 are active alpha targets.
 
 ## Alpha status
 
-QuietHealth 0.16.0-alpha.1 is an alpha release. It is usable enough to test, but features and the data format may change before a stable release. Keep your own backups. QuietHealth is provided as is, without warranty, under the GPL.
+QuietHealth 0.16.0-alpha.2 is an alpha release. It is usable enough to test, but features and the data format may change before a stable release. Keep your own backups. QuietHealth is provided as is, without warranty, under the GPL.
 
 QuietHealth is not medical advice, diagnosis or treatment. It is a personal record and does not replace a clinician.
 
@@ -52,16 +52,28 @@ Every measurement, medication, dose, meal and vital sign in these captures is in
 
 ## Install
 
-Download `quiethealth_0.16.0-alpha.1_amd64.deb` and `quiethealth_0.16.0-alpha.1_SHA256SUMS.txt` from the [0.16.0-alpha.1 release](https://github.com/NetworkOptional/QuietHealth/releases/tag/v0.16.0-alpha.1), then check and install the package:
+Download the installer and `quiethealth_0.16.0-alpha.2_SHA256SUMS.txt` from the [0.16.0-alpha.2 release](https://github.com/NetworkOptional/QuietHealth/releases/tag/v0.16.0-alpha.2). Verify the download before installing it.
+
+### Debian, Ubuntu and Pop!_OS
 
 ```sh
-sha256sum -c quiethealth_0.16.0-alpha.1_SHA256SUMS.txt --ignore-missing
-sudo apt install ./quiethealth_0.16.0-alpha.1_amd64.deb
+sha256sum -c quiethealth_0.16.0-alpha.2_SHA256SUMS.txt --ignore-missing
+sudo apt install ./quiethealth_0.16.0-alpha.2_amd64.deb
 ```
 
-`sha256sum -c` must print `quiethealth_0.16.0-alpha.1_amd64.deb: OK`. Removing the package leaves your data in place.
+`sha256sum -c` must print `quiethealth_0.16.0-alpha.2_amd64.deb: OK`. Removing the package leaves your data in place.
 
 On COSMIC, opening the `.deb` in COSMIC Store currently shows only an uninstall button because of an upstream COSMIC Store bug. Do not uninstall first. Use the `sudo apt install` command above, which upgrades in place.
+
+### Windows 11
+
+`QuietHealth_0.16.0-alpha.2_x64-setup.exe` is the recommended per-user installer. `QuietHealth_0.16.0-alpha.2_x64_en-US.msi` is the alternative installer for managed or all-user installations. Check the hash before running either one:
+
+```powershell
+Get-FileHash .\QuietHealth_0.16.0-alpha.2_x64-setup.exe -Algorithm SHA256
+```
+
+The installers are not code signed yet, so SmartScreen may warn. Check the hash first, then choose **More info** and **Run anyway** only if it matches the release checksum. Removing either installer leaves your data in place.
 
 ## Data and migration
 
@@ -69,6 +81,12 @@ The encrypted database lives at:
 
 ```text
 ~/.local/share/com.networkoptional.quiethealth/quiethealth.db
+```
+
+On Windows it lives at:
+
+```text
+%APPDATA%\com.networkoptional.quiethealth\quiethealth.db
 ```
 
 When you upgrade from 0.15.6 or earlier, first start copies the database from `~/.local/share/com.thecaptaindumbass.quiethealth/` once. It also copies the QuietHealth database key inside the operating system keyring to the Network Optional service name. The old folder and old keyring entry stay in place as backups.
