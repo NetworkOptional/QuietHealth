@@ -4,7 +4,7 @@ members = ["crates/*"]
 default-members = ["crates/qh-core", "crates/qh-store", "crates/quiethealth"]
 
 [workspace.package]
-version = "0.16.0-alpha.2"
+version = "0.16.0-alpha.3"
 edition = "2021"
 rust-version = "1.92"
 authors = ["Dennis Ayotte <dennis@networkoptional.com>"]

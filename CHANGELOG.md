@@ -4,6 +4,15 @@ All notable changes to QuietHealth live here. Newest first.
 
 ## [Unreleased]
 
+## [0.16.0-alpha.3] - 2026-12-19
+
+### Changed
+
+- Routine dependency maintenance updated jiff, cc, Tauri, getrandom and base64.
+- The random database key generator moved to the current getrandom API.
+- The declared Rust version now matches the current Tauri dependency requirement.
+- SQLCipher stayed at version 421 because libsqlite3-sys exact-pins the same version.
+
 ## [0.16.0-alpha.2] - 2026-12-19
 
 ### Added

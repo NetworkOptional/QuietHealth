@@ -12,7 +12,7 @@
     "windows": {
       "webviewInstallMode": { "type": "downloadBootstrapper" },
       "nsis": { "installMode": "currentUser" },
-      "wix": { "version": "0.16.0.2" }
+      "wix": { "version": "0.16.0.3" }
     }
   }
 }
