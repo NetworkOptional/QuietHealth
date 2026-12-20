@@ -89,7 +89,7 @@ On Windows it lives at:
 %APPDATA%\com.networkoptional.quiethealth\quiethealth.db
 ```
 
-When you upgrade from 0.15.6 or earlier, first start copies the database from `~/.local/share/com.thecaptaindumbass.quiethealth/` once. It also copies the QuietHealth database key inside the operating system keyring to the Network Optional service name. The old folder and old keyring entry stay in place as backups.
+When you upgrade from 0.15.6 or earlier, first start copies the database from `~/.local/share/com.thecaptaindumbass.quiethealth/` once. It also copies the QuietHealth database key inside the operating system keyring to the Network Optional™ service name. The old folder and old keyring entry stay in place as backups.
 
 The package never touches either data folder when it is removed. Delete the data folders and keyring entries yourself to remove all QuietHealth data.
 
@@ -121,3 +121,5 @@ The package is written to `app/target/release/bundle/deb/`.
 Copyright (C) 2026 Dennis Ayotte
 
 QuietHealth is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License or (at your option) any later version. See [LICENSE](LICENSE).
+
+Network Optional™ is a trademark of Dennis Ayotte. U.S. Trademark Application Serial No. 50280315 is pending.
