@@ -18,7 +18,7 @@ serde_json = "1"
 cc = "1"
 # Must stay on the same version libsqlite3-sys pulls - it provides the
 # amalgamation + libtomcrypt sources this crate's build.rs compiles.
-sqlcipher-src = "=421.0.0"
+sqlcipher-src = "=421.0.0"  # must match libsqlite3-sys exactly; bump only when rusqlite does
 
 [dev-dependencies]
 tempfile = "3"
