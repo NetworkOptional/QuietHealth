@@ -16,3 +16,7 @@ updates:
       cargo:
         patterns:
           - "*"
+    # sqlcipher-src is pinned to match the exact version libsqlite3-sys requires.
+    # It can only move when rusqlite/libsqlite3-sys move, so independent bumps are wrong.
+    ignore:
+      - dependency-name: "sqlcipher-src"
