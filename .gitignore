@@ -1,0 +1,18 @@
+target/
+**/*.rs.bk
+*.pdb
+node_modules/
+dist/
+.env
+
+# Local data files — never commit, these are large downloads
+data/
+
+# Build archive — installers are large, sync via Proton, not git
+archive/
+
+# Drop folder for screenshots/reference material — local only
+Temp_Examples/
+
+# tool logs (check.ps1, archive-build.ps1, make-icons.ps1, make-releases.sh)
+logs/

@@ -1,0 +1,12 @@
+# cargo audit config. These are unmaintained warnings in transitive crates,
+# reviewed 2026-12-12. cargo deny does not need matching ignores because its
+# default unmaintained level already allows them.
+
+[advisories]
+ignore = [
+    "RUSTSEC-2024-0436", # paste - leptos/reactive_graph/tachys use it; waiting on Leptos
+    "RUSTSEC-2026-0543", # chrono - via serde_with under tauri; QuietHealth uses jiff directly
+    "RUSTSEC-2026-0370", # zvariant - via zbus 5 in tauri-plugin-single-instance
+    "RUSTSEC-2026-0371", # zbus_names - same chain
+    "RUSTSEC-2026-0372", # zvariant_derive - same chain
+]

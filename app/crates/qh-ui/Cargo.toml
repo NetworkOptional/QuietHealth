@@ -1,0 +1,21 @@
+[package]
+name = "qh-ui"
+description = "Leptos frontend for QuietHealth"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+qh-core = { path = "../qh-core" }
+leptos = { version = "0.8", features = ["csr"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+serde_json = "1"
+jiff = { version = "1.1", features = ["serde", "js"] }
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "Node", "Storage", "HtmlInputElement", "HtmlSelectElement", "HtmlTextAreaElement", "MediaQueryList", "EventTarget", "Event", "console"] }
+js-sys = "0.3"

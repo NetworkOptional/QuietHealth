@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.networkoptional.quiethealth</id>
+  <name>QuietHealth</name>
+  <summary>Private, local-first health tracker</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      QuietHealth tracks weight, medication doses, food and glucose on your own
+      machine. There is no account and no cloud: the data is encrypted locally
+      and network use is limited to food lookups and recipe imports you start,
+      behind a consent setting.
+    </p>
+  </description>
+  <launchable type="desktop-id">quiethealth.desktop</launchable>
+  <url type="homepage">https://networkoptional.com/quiethealth/</url>
+  <developer>
+    <name>Dennis Ayotte</name>
+  </developer>
+</component>

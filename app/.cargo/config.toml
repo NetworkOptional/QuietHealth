@@ -1,0 +1,5 @@
+# libsqlite3-sys (via rusqlite's bundled-sqlcipher) needs a crypto provider.
+# Naming a CUSTOM provider stops it from pulling openssl-sys/openssl-src;
+# qh-store's build.rs compiles the real provider over bundled libtomcrypt.
+[env]
+LIBSQLITE3_FLAGS = "-DSQLCIPHER_CRYPTO_CUSTOM=qh_sqlcipher_setup"
